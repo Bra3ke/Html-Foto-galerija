@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prenumerata</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="stilius.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;"> </a>
+
+  <header>
+    <div class="language-switcher">
+      <button id="langLT" class="lang-btn lang-active" data-lang="lt">LT</button>
+      <button id="langENG" class="lang-btn" data-lang="en">ENG</button>
+    </div>
+    <div class="logo-container">
+      <a href="index.html" aria-label="Į pradinį">
+        <img src="nuotraukos/logo/logo.png" alt="Logotipas" class="logo" />
+      </a>
+      <h1>Fotografijos<br>Paroda</h1>
+    </div>
+  </header>
+
+  <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-hidden="true" />
+  <label for="menu-toggle" class="menu-btn" role="button" data-i18n="menu">Menu</label>
+
+  <aside>
+    <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+      <a href="index.html" class="btn btn-primary" data-i18n="nav-home">Pagrindinis</a>
+      <a href="apie.html" class="btn btn-primary" data-i18n="nav-about">Apie</a>
+      <a href="galerija.html" class="btn btn-primary" data-i18n="nav-gallery">Galerija</a>
+      <a href="kontaktai.html" class="btn btn-primary" data-i18n="nav-subscribe">Prenumerata</a>
+    </div>
+  </aside>
+  
+
+  <main id="main" tabindex="-1">
+    <section class="centrinis-tekstas" aria-labelledby="prenumerata-title">
+      <h2 id="prenumerata-title">Prenumerata naujienoms</h2>
+
+      <form id="prenumerata" action="#prenumeruota" method="get" novalidate>
+        <div class="form-row">
+          <label for="vardas">Vardas</label>
+          <input id="vardas" name="vardas" type="text" required autocomplete="name" />
+        </div>
+
+        <div class="form-row">
+          <label for="email">El. paštas</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+        </div>
+
+        <div class="form-row">
+          <label for="daznumas">Dažnumas</label>
+          <select id="daznumas" name="daznumas" required>
+            <option value="">Pasirinkite</option>
+            <option value="kas-savaite">Kartą per savaitę</option>
+            <option value="kas-menesi">Kartą per mėnesį</option>
+            <option value="tik-renginiai">Tik renginių pranešimai</option>
+          </select>
+        </div>
+
+        <fieldset id="tipai-fieldset">
+          <div class="checkbox-row">
+          <label>Ką norite gauti? (bent vienas privalomas)</label>
+            <br>
+            <label><input type="checkbox" name="naujienos"> Naujienos</label>
+            <label><input type="checkbox" name="istorijos"> Istorijos</label>
+            <label><input type="checkbox" name="kvietimai"> Kvietimai į parodas</label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <label>
+            <input type="checkbox" id="sutikimas" name="sutikimas" required>
+            Sutinku gauti pranešimus el. paštu.
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="pastaba">Papildoma žinutė (nebūtina)</label>
+          <textarea id="pastaba" name="pastaba" rows="4" placeholder="Jūsų komentaras..."></textarea>
+        </div>
+      
+        <div class="form-row">
+          <button type="submit">Prenumeruoti</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Urtė Bražėnaitė</p>
+  </footer>
+
+  <!-- Confirmation modal (shown after successful form submit) -->
+  <div id="confirmationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+    <div class="modal-overlay" id="confirmationOverlay"></div>
+    <div class="modal-content" role="document">
+      <h3 id="confirmationTitle">Prenumeratos duomenys</h3>
+      <div id="confirmationContent" class="confirmation-body" style="white-space:pre-wrap"></div>
+      <div style="margin-top:12px;text-align:right">
+        <button id="confirmationClose">Uždaryti</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

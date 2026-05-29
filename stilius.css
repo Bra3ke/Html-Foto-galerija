@@ -1,0 +1,362 @@
+/* pasalina numatytus tarpus border-box: dysis */
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --main-font-size: 16px;
+  --text-color: #000000;
+}
+
+/* puslapio bendras stilius */
+html, body {
+  height: 100%;
+  font-family: "Courier New", monospace;
+  font-size: var(--main-font-size);
+  background: #fafafa;
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* dark mode applied by adding class to body */
+body.dark-mode {
+  background: #111111;
+  --text-color: #f5f5f5;
+}
+
+/* virsutine eilute */
+header {
+  position: relative;
+  height: 112px;
+  padding-top: 12px;
+  background: #000;
+  color: #fafafa;
+  border-bottom: 5px solid #0d6efd;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  text-transform: uppercase;
+}
+
+.logo-container {
+  display: flex;
+  align-items: left;
+  gap: 4px;
+}
+.logo {
+  height: 60px;
+  object-fit: contain;
+}
+
+/* telefonui susikleides meniu */
+.menu-checkbox {
+  display: none;
+}
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 2;
+  background: #0d6efd;
+  color: #fafafa;
+  font-size: 1.1rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 3px solid #000;
+}
+
+/* kompo moniu */
+aside {
+  position: fixed;
+  top: 132px; 
+  left: 20px;
+  width: 179px;
+  background: #000;
+  color: #fafafa;
+  padding: 20px;
+  border: 4px solid #0d6efd;
+  border-radius: 8px;
+  box-shadow: 5px 5px 0 #0d6efd;
+  max-height: calc(100vh - 172px); 
+  overflow: auto;
+}
+aside ul { list-style: none; }
+aside a {
+  display: block;
+  color: #fafafa;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+aside a:hover, aside a.active { background: #0d6efd; }
+
+/* pagrindinis psl */
+main {
+  margin-left: 288px; 
+  margin-right: auto;
+  margin-top: 20px;
+  padding: 24px;
+  max-width: 900px;
+  background: #fafafa;
+  border: 4px solid #000;
+  box-shadow: 12px 12px 0 #0d6efd;
+  min-height: calc(100vh - 192px);
+}
+
+/* nuotrauku isdestymas */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+/*nuotrauku vaizdas kaip atrodo*/
+.gallery-grid img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid #000;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+/*nuotraukos padidejimas uzvedus pele*/
+.gallery-grid img:hover {
+  transform: scale(1.1);
+  border-color: #0d6efd;
+}
+
+/*foto visame ekrane */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9;
+}
+.lightbox:target {
+  display: flex;
+}
+.lightbox .img-wrap {
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lightbox .img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; 
+}
+
+/* mygtukai */
+.lightbox a.close, .lightbox a.prev, .lightbox a.next {
+  color: #fafafa;
+  text-decoration: none;
+  font-size: 3em;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 12px;
+  user-select: none;
+  z-index: 10;
+}
+.lightbox a.close {
+  top: 20px;
+  right: 30px;
+  transform: none;
+  font-size: 2.5em;
+}
+.lightbox a.prev { left: 30px; } 
+.lightbox a.next { right: 30px; }
+
+ /* prenumerata */
+form {
+  background: #fafafa;
+  border: 4px solid #000;
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 750px;
+  box-sizing: border-box;
+}
+.form-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+label { font-weight:700; min-width:150px; }
+input, select, textarea {
+  border:3px solid #000;
+  background:#fafafa;
+  padding:6px;
+  font-family:inherit;
+  flex:1 1 250px;
+  min-width:0;
+}
+
+input[type="checkbox"] { flex:0 0 auto; margin-right:6px; }
+button {
+  background:#0d6efd;
+  color:#fafafa;
+  border:none;
+  padding:10px 16px;
+  font-size:1em;
+  font-weight:700;
+  text-transform:uppercase;
+  cursor:pointer;
+  align-self:flex-start;
+}
+
+/* apatine juosta su vardu */
+footer {
+  background: #000;
+  color: #fafafa;
+  text-align: center;
+  padding: 14px 10px;
+  border-top: 5px solid #0d6efd;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  margin-top: 28px;
+}
+
+/* didziausias */
+@media (max-width: 1200px) {
+  aside {
+    width: auto;
+    left: 16px;
+    padding: 16px;
+  }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* didesnis */
+@media (max-width: 992px) {
+  aside {
+    width: 179px;
+  }
+  main {
+    margin-left: 220px; 
+    padding: 18px;
+  }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* mazesnis */
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+  aside {
+    position: fixed;
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    top: auto;
+    width: auto;
+    max-height: 40vh;
+    overflow: auto;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 6px 0 #0d6efd;
+    z-index: 1;
+    transform: translateY(8px);
+    transition: transform 0.22s ease, opacity 0.22s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu-checkbox:checked + label + aside {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  main {
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-bottom: calc(12px + 40vh + 12px);
+    padding: 14px;
+    max-width: none;
+  }
+  header { height: 90px; }
+  .logo { height: 44px; }
+  .gallery-grid { grid-template-columns: repeat(1, 1fr); gap: 6px; }
+  .gallery-grid img { aspect-ratio: 1 / 2; }
+}
+/* maziausias */
+@media (max-width: 576px) {
+  header { height: 90px; }
+  .logo { height: 40px; }
+  .gallery-grid img { height: 120px; }
+}
+
+/* Confirmation modal styles */
+.modal.hidden { display: none; }
+.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2000; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.55); }
+.modal-content { position: relative; background: var(--main-bg, #fff); color: var(--text-color); padding: 18px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 90%; max-width: 560px; border: 4px solid #000; }
+.modal-content h3 { margin: 0 0 8px 0; }
+#confirmationClose { background:#0d6efd; color:#fafafa; border:none; padding:8px 12px; cursor:pointer; font-weight:700; }
+.confirmation-body { font-family: inherit; font-size: 0.95rem; }
+
+body.dark-mode .modal-content { background: #222; }
+
+/* Language switcher styles */
+.language-switcher {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.lang-btn {
+  background: #0d6efd;
+  color: #fafafa;
+  border: 2px solid #000;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+.lang-btn.lang-active {
+  opacity: 1;
+  text-decoration: underline;
+}
+.lang-btn.lang-inactive {
+  opacity: 0.6;
+}
+.lang-btn:hover {
+  opacity: 1;
+}
+
+/* dark mode for language buttons */
+body.dark-mode .lang-btn {
+  background: #0d6efd;
+  color: #f5f5f5;
+  border-color: #fff;
+}
+
+/* Form validation error styles */
+.field-error {
+  border-color: #dc3545 !important;
+  background-color: #fff5f5;
+}
+body.dark-mode .field-error {
+  background-color: #3d2525;
+  border-color: #ff6b6b !important;
+}
+.error-msg {
+  color: #dc3545;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 4px;
+  display: block;
+}
+body.dark-mode .error-msg {
+  color: #ff6b6b;
+}
